@@ -434,13 +434,6 @@
 }
 .project-award svg { flex: none; color: #facc15; }
 .project-award span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.project-award small {
-  flex: none;
-  padding-left: 6px;
-  border-left: 1px solid rgba(253, 230, 138, .22);
-  color: #fef3c7;
-  font: .56rem 'Share Tech Mono';
-}
 .project-award.large { margin-bottom: 12px; padding: 7px 11px; font-size: .76rem; }
 
 .projects-page .project-body h2 {

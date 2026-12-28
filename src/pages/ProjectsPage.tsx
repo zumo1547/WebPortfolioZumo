@@ -136,10 +136,15 @@ function TagBadges({ tags }: { tags: string[] }) {
 function AwardBadge({ project, large = false }: { project: Project; large?: boolean }) {
   if (!project.award_type || !project.award_title) return null
   const hasRankInTitle = /อันดับ\s*\d/.test(project.award_title)
+  const rankLabel = project.award_rank
+    ? project.award_rank === 1
+      ? 'อันดับ 1'
+      : `รองชนะเลิศอันดับ ${project.award_rank}`
+    : ''
+  const label = hasRankInTitle || !rankLabel ? project.award_title : `${project.award_title} ${rankLabel}`
   return <div className={`project-award ${large ? 'large' : ''}`}>
     <Trophy size={large ? 17 : 13} aria-hidden="true" />
-    <span>{project.award_title}</span>
-    {project.award_rank && !hasRankInTitle && <small>อันดับ {project.award_rank}</small>}
+    <span>{label}</span>
   </div>
 }
 
